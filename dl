@@ -1,0 +1,22 @@
+#!/bin/bash
+set -e
+
+FILE="webBenchmark_linux_x64"
+URL="https://github.com/maintell/webBenchmark/releases/download/0.5/webBenchmark_linux_x64"
+
+if [ ! -f "$FILE" ]; then
+    echo "[+] 下载 webBenchmark..."
+    wget -O "$FILE" "$URL"
+    chmod +x "$FILE"
+else
+    echo "[*] 已存在，跳过下载"
+fi
+
+# 每次都确保有执行权限
+chmod +x "$FILE"
+
+TARGET_URL="${1:?用法: $0 <url> <线程数>}"
+THREADS="${2:?用法: $0 <url> <线程数>}"
+
+echo "[+] 开始测试: $TARGET_URL (并发: $THREADS)"
+./"$FILE" -c "$THREADS" -s "$TARGET_URL"
